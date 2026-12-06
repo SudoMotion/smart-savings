@@ -26,7 +26,10 @@ class RolePermissionSeeder extends Seeder
 
         $superadmin->syncPermissions(Permissions::all());
 
-        $admin = User::where('email', 'admin@gmail.com')->first();
+        $adminEmail = env('ADMIN_EMAIL', 'superadmin@smartsavings.tech');
+
+        $admin = User::query()->where('email', $adminEmail)->first()
+            ?? User::query()->where('email', 'admin@gmail.com')->first();
 
         if ($admin) {
             $admin->syncRoles([Permissions::SUPERADMIN_ROLE]);

@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserType;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,13 +16,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Admin',
-            'email' => 'admin@gmail.com',
-            'password' => Hash::make('123456789'),
+        User::query()->create([
+            'name' => env('ADMIN_NAME', 'Super Admin'),
+            'email' => env('ADMIN_EMAIL', 'superadmin@smartsavings.tech'),
+            'password' => env('ADMIN_PASSWORD', '123456789'),
             'email_verified_at' => now(),
+            'user_type' => UserType::GoldMember,
         ]);
 
         $this->call(RolePermissionSeeder::class);
