@@ -4,7 +4,11 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        @php($applicationName = \App\Support\SiteData::applicationName())
+        <title inertia>{{ $applicationName }}</title>
+        <meta name="application-name" content="{{ $applicationName }}">
+        <meta property="og:site_name" content="{{ $applicationName }}">
+        <meta name="apple-mobile-web-app-title" content="{{ $applicationName }}">
 
         @php($faviconUrl = \App\Support\SiteData::faviconUrl())
         @if ($faviconUrl)

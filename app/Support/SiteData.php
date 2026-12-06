@@ -8,6 +8,13 @@ use Illuminate\Support\Facades\Storage;
 
 class SiteData
 {
+    public static function applicationName(): string
+    {
+        $name = Setting::current()->application_name;
+
+        return filled($name) ? $name : (string) config('app.name');
+    }
+
     public static function faviconUrl(?Setting $settings = null): ?string
     {
         return asset('images/favicon.png');
@@ -21,7 +28,7 @@ class SiteData
         $settings = Setting::current();
 
         return [
-            'name' => $settings->application_name ?: config('app.name'),
+            'name' => self::applicationName(),
             'email' => $settings->email,
             'phone' => $settings->phone,
             'address' => $settings->address,
