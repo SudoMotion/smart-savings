@@ -1,0 +1,1 @@
+import{t as e}from"./app-Cc_I2Fgo.js";import{y as t}from"./UI-DCunLapv.js";var n=e();function r(e){return(0,n.jsx)(t,{variant:`primary`,size:`sm`,...e})}export{r as t};
